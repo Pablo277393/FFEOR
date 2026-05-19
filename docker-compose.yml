@@ -1,0 +1,14 @@
+services:
+  mariadb:
+    image: mariadb:latest
+    container_name: ffeoe_mariadb
+    ports:
+      - "3309:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: ffeoe_db
+    volumes:
+      - ffeoe_db_data:/var/lib/mysql
+
+volumes:
+  ffeoe_db_data:
